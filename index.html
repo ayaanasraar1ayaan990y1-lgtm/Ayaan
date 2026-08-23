@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAHEL Cipher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-glow"></div>
+
+        <div id="loginCard" class="login-card">
+            <div class="logo">
+                <span>L</span>
+            </div>
+
+            <h1>LAHEL CIPHER</h1>
+
+            <p class="subtitle">
+                Private Personal Cipher
+            </p>
+
+            <div class="password-wrapper">
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="Enter password"
+                    autocomplete="off"
+                >
+
+                <button
+                    id="showPasswordButton"
+                    class="eye-button"
+                    type="button"
+                >
+                    SHOW
+                </button>
+            </div>
+
+            <button
+                id="loginButton"
+                class="main-login-button"
+                type="button"
+            >
+                ENTER SYSTEM
+            </button>
+
+            <p id="loginMessage" class="login-message"></p>
+
+            <div class="secure-line">
+                <span class="secure-dot"></span>
+                LOCAL PERSONAL SYSTEM
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MAIN WEBSITE -->
+    <main id="mainApp" class="main-app hidden">
+
+        <div class="background-grid"></div>
+
+        <header class="header">
+            <div class="brand">
+                <div class="small-logo">
+                    L
+                </div>
+
+                <div>
+                    <h2>LAHEL CIPHER</h2>
+                    <p>Personal Cipher System</p>
+                </div>
+            </div>
+
+            <button
+                id="lockButton"
+                class="lock-button"
+                type="button"
+            >
+                LOCK
+            </button>
+        </header>
+
+
+        <section class="container">
+
+            <!-- INPUT CARD -->
+            <div class="cipher-card">
+
+                <div class="card-top">
+                    <div>
+                        <span class="card-number">01</span>
+                        <h3>INPUT</h3>
+                    </div>
+
+                    <button
+                        id="pasteButton"
+                        class="mini-button"
+                        type="button"
+                    >
+                        PASTE
+                    </button>
+                </div>
+
+
+                <textarea
+                    id="inputBox"
+                    placeholder="Write normal text or paste encrypted text here..."
+                    spellcheck="false"
+                ></textarea>
+
+
+                <div class="character-area">
+                    <span id="characterCount">
+                        0 characters
+                    </span>
+
+                    <button
+                        id="clearButton"
+                        class="text-button"
+                        type="button"
+                    >
+                        CLEAR
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="action-buttons">
+
+                <button
+                    id="encryptButton"
+                    class="encrypt-button"
+                    type="button"
+                >
+                    <span class="button-icon">⚡</span>
+                    ENCRYPT
+                </button>
+
+
+                <button
+                    id="decryptButton"
+                    class="decrypt-button"
+                    type="button"
+                >
+                    <span class="button-icon">◆</span>
+                    DECRYPT
+                </button>
+
+            </div>
+
+
+            <!-- OUTPUT CARD -->
+            <div class="cipher-card output-card">
+
+                <div class="card-top">
+                    <div>
+                        <span class="card-number">02</span>
+                        <h3>OUTPUT</h3>
+                    </div>
+
+                    <button
+                        id="copyButton"
+                        class="mini-button"
+                        type="button"
+                    >
+                        COPY
+                    </button>
+                </div>
+
+
+                <textarea
+                    id="outputBox"
+                    placeholder="Encrypted / decrypted result will appear here..."
+                    readonly
+                    spellcheck="false"
+                ></textarea>
+
+
+                <div class="status-row">
+                    <span
+                        id="statusLight"
+                        class="status-light"
+                    ></span>
+
+                    <span id="statusMessage">
+                        System Ready
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <span class="info-icon">i</span>
+
+                <p>
+                    Compact reversible cipher made for personal use. Repeated letters are transformed differently by position.
+                </p>
+            </div>
+
+        </section>
+
+
+        <footer>
+            LAHEL CIPHER • LOCAL MODE
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

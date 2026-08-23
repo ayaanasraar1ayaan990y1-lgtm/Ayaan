@@ -1,0 +1,850 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #03050a;
+    --black2: #050914;
+    --panel: #07101d;
+    --panel2: #091523;
+    --deep-blue: #001b38;
+    --blue: #008cff;
+    --light-blue: #00c8ff;
+    --cyan: #00f7ff;
+    --purple: #5428ff;
+    --text: #eaf8ff;
+    --muted: #688097;
+    --border: rgba(0, 174, 255, 0.22);
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--black);
+    overflow-x: hidden;
+}
+
+button,
+textarea,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(0, 102, 255, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 20% 10%,
+            rgba(0, 225, 255, 0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 90%,
+            rgba(89, 0, 255, 0.11),
+            transparent 35%
+        ),
+        #020409;
+}
+
+.login-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 157, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 157, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    -webkit-mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black,
+            transparent
+        );
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black,
+            transparent
+        );
+}
+
+.login-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: #0077ff;
+    filter: blur(160px);
+    opacity: 0.18;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    z-index: 5;
+    padding: 45px 35px;
+    text-align: center;
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(7, 18, 33, 0.96),
+            rgba(3, 8, 17, 0.96)
+        );
+
+    border:
+        1px solid
+        rgba(0, 183, 255, 0.27);
+
+    box-shadow:
+        0 0 25px rgba(0, 128, 255, 0.08),
+        0 0 80px rgba(0, 128, 255, 0.08),
+        inset 0 0 30px rgba(0, 140, 255, 0.025);
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+
+    box-shadow:
+        inset 0 0 16px
+        rgba(0, 204, 255, 0.06);
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0077ff,
+            #00ddff
+        );
+
+    box-shadow:
+        0 0 20px rgba(0, 162, 255, 0.55),
+        0 0 50px rgba(0, 123, 255, 0.2);
+}
+
+.login-card h1 {
+    letter-spacing: 4px;
+    font-size: 29px;
+    margin-bottom: 8px;
+
+    text-shadow:
+        0 0 20px
+        rgba(0, 191, 255, 0.35);
+}
+
+.subtitle {
+    color: #59748c;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.password-wrapper {
+    display: flex;
+    width: 100%;
+    position: relative;
+    background: #030a13;
+
+    border:
+        1px solid
+        rgba(0, 155, 255, 0.27);
+
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.password-wrapper:focus-within {
+    border-color: #00aaff;
+
+    box-shadow:
+        0 0 15px rgba(0, 174, 255, 0.2),
+        inset 0 0 15px rgba(0, 132, 255, 0.04);
+}
+
+.password-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+    padding: 0 17px;
+    outline: none;
+    border: none;
+    color: #dff8ff;
+    font-size: 16px;
+    letter-spacing: 2px;
+    background: transparent;
+}
+
+.password-wrapper input::placeholder {
+    color: #33495d;
+    letter-spacing: 0;
+}
+
+.eye-button {
+    width: 75px;
+    border: none;
+    background: transparent;
+    color: #00b9ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.main-login-button {
+    width: 100%;
+    height: 55px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #006dff,
+            #00b8ff
+        );
+
+    box-shadow:
+        0 0 20px
+        rgba(0, 140, 255, 0.22);
+
+    transition: 0.2s ease;
+}
+
+.main-login-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 30px
+        rgba(0, 178, 255, 0.4);
+}
+
+.login-message {
+    height: 24px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #ff4769;
+}
+
+.secure-line {
+    margin-top: 10px;
+    color: #385268;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.secure-dot {
+    width: 6px;
+    height: 6px;
+    display: inline-block;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #00eaff;
+
+    box-shadow:
+        0 0 8px
+        #00eaff;
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================
+   MAIN APP
+========================= */
+
+.main-app {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(0, 98, 255, 0.13),
+            transparent 33%
+        ),
+        radial-gradient(
+            circle at 90% 70%,
+            rgba(28, 0, 137, 0.16),
+            transparent 35%
+        ),
+        #02050a;
+}
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.7;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 142, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 142, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 50px 50px;
+}
+
+.header {
+    position: relative;
+    z-index: 2;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding:
+        20px
+        max(25px, calc((100vw - 900px) / 2));
+
+    border-bottom:
+        1px solid
+        rgba(0, 132, 255, 0.12);
+
+    background:
+        rgba(2, 6, 12, 0.76);
+
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.small-logo {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #005eff,
+            #00ccff
+        );
+
+    box-shadow:
+        0 0 20px
+        rgba(0, 149, 255, 0.3);
+}
+
+.brand h2 {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    margin-top: 4px;
+    color: #405d74;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.lock-button {
+    height: 38px;
+    padding: 0 17px;
+    border-radius: 10px;
+
+    border:
+        1px solid
+        rgba(0, 168, 255, 0.25);
+
+    background:
+        rgba(0, 116, 255, 0.06);
+
+    color: #65cfff;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transition: 0.2s;
+}
+
+.lock-button:hover {
+    border-color: #00bfff;
+
+    box-shadow:
+        0 0 15px
+        rgba(0, 174, 255, 0.15);
+}
+
+.container {
+    width: min(900px, calc(100% - 36px));
+    position: relative;
+    z-index: 2;
+    margin: 45px auto;
+}
+
+.cipher-card {
+    padding: 24px;
+    border-radius: 20px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(7, 16, 29, 0.97),
+            rgba(4, 10, 19, 0.97)
+        );
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.35),
+        inset 0 0 25px rgba(0, 128, 255, 0.025);
+
+    position: relative;
+}
+
+.cipher-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 7%;
+    width: 35%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #00b7ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 10px
+        #00b7ff;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.card-top > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-number {
+    color: #008dff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.card-top h3 {
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+.mini-button {
+    height: 35px;
+    padding: 0 15px;
+    border-radius: 9px;
+
+    border:
+        1px solid
+        rgba(0, 171, 255, 0.25);
+
+    color: #00bfff;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    background:
+        rgba(0, 132, 255, 0.055);
+
+    transition: 0.2s;
+}
+
+.mini-button:hover {
+    border-color: #00c8ff;
+    color: #a8efff;
+
+    box-shadow:
+        0 0 13px
+        rgba(0, 188, 255, 0.14);
+}
+
+textarea {
+    width: 100%;
+    min-height: 190px;
+    padding: 18px;
+    resize: vertical;
+    outline: none;
+    border-radius: 14px;
+
+    border:
+        1px solid
+        rgba(0, 132, 255, 0.16);
+
+    background: #020811;
+    color: #dff8ff;
+    font-size: 15px;
+    line-height: 1.6;
+
+    box-shadow:
+        inset 0 0 20px
+        rgba(0, 99, 255, 0.025);
+
+    transition: 0.2s;
+}
+
+textarea:focus {
+    border-color: rgba(0, 187, 255, 0.52);
+
+    box-shadow:
+        0 0 14px rgba(0, 145, 255, 0.08),
+        inset 0 0 25px rgba(0, 118, 255, 0.035);
+}
+
+textarea::placeholder {
+    color: #263b4d;
+}
+
+#outputBox {
+    color: #7edfff;
+    word-break: break-all;
+}
+
+.character-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    color: #3f5e76;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.text-button {
+    border: none;
+    color: #52738c;
+    background: transparent;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.text-button:hover {
+    color: #00bfff;
+}
+
+
+/* =========================
+   ENCRYPT / DECRYPT
+========================= */
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.encrypt-button,
+.decrypt-button {
+    height: 58px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.2s;
+}
+
+.encrypt-button {
+    border: none;
+    color: white;
+
+    background:
+        linear-gradient(
+            100deg,
+            #0058ff,
+            #009dff,
+            #00c8ff
+        );
+
+    box-shadow:
+        0 0 22px
+        rgba(0, 142, 255, 0.18);
+}
+
+.encrypt-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 30px
+        rgba(0, 174, 255, 0.38);
+}
+
+.decrypt-button {
+    color: #62d7ff;
+
+    border:
+        1px solid
+        rgba(0, 187, 255, 0.32);
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(0, 69, 150, 0.16),
+            rgba(0, 139, 185, 0.08)
+        );
+}
+
+.decrypt-button:hover {
+    transform: translateY(-2px);
+    border-color: #00c8ff;
+
+    box-shadow:
+        0 0 22px
+        rgba(0, 187, 255, 0.13);
+}
+
+.button-icon {
+    margin-right: 7px;
+}
+
+.output-card {
+    margin-top: 0;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    color: #506d82;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.status-light {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00d9ff;
+
+    box-shadow:
+        0 0 9px
+        #00d9ff;
+}
+
+.info-box {
+    margin-top: 20px;
+    padding: 15px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    border:
+        1px solid
+        rgba(0, 105, 255, 0.12);
+
+    border-radius: 14px;
+
+    background:
+        rgba(0, 65, 150, 0.035);
+}
+
+.info-icon {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(0, 174, 255, 0.28);
+
+    border-radius: 50%;
+    color: #00bfff;
+    font-size: 11px;
+}
+
+.info-box p {
+    color: #3f5d73;
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+footer {
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    text-align: center;
+    color: #243b4c;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .login-card {
+        padding: 38px 22px;
+    }
+
+    .login-card h1 {
+        font-size: 23px;
+    }
+
+    .header {
+        padding: 17px;
+    }
+
+    .brand p {
+        display: none;
+    }
+
+    .brand h2 {
+        font-size: 13px;
+    }
+
+    .small-logo {
+        width: 37px;
+        height: 37px;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+        margin: 25px auto;
+    }
+
+    .cipher-card {
+        padding: 17px;
+        border-radius: 17px;
+    }
+
+    textarea {
+        min-height: 170px;
+    }
+
+    .action-buttons {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .encrypt-button,
+    .decrypt-button {
+        height: 54px;
+    }
+}
